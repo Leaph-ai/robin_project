@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔒 Secret de Noël</title>
+    <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --red: #c0392b;
+            --green: #27ae60;
+            --gold: #f1c40f;
+            --snow: #ecf0f1;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: radial-gradient(circle, #2c3e50, #000000);
+            font-family: 'Poppins', sans-serif;
+            color: white;
+            overflow: hidden;
+        }
+
+        /* Animation de neige améliorée */
+        .snow, .snow:before, .snow:after {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            pointer-events: none;
+            background-image: radial-gradient(3px 3px at 100px 50px, #fff, transparent),
+                              radial-gradient(5px 5px at 200px 150px, #fff, transparent),
+                              radial-gradient(4px 4px at 300px 250px, #fff, transparent),
+                              radial-gradient(6px 6px at 400px 350px, #fff, transparent),
+                              radial-gradient(3px 3px at 600px 400px, #fff, transparent),
+                              radial-gradient(4px 4px at 800px 500px, #fff, transparent);
+            background-size: 600px 600px;
+            animation: snowMove 10s linear infinite;
+            content: "";
+        }
+        .snow:after { margin-left: -200px; opacity: 0.5; animation-duration: 15s; animation-direction: reverse; filter: blur(1px); }
+        .snow:before { margin-left: -300px; opacity: 0.7; animation-duration: 20s; filter: blur(2px); }
+
+        @keyframes snowMove {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(600px); }
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 2px solid var(--gold);
+            text-align: center;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 0 20px rgba(241, 196, 15, 0.3);
+            z-index: 10;
+        }
+
+        h1 { 
+            font-family: 'Mountains of Christmas', cursive;
+            font-size: 3.5rem;
+            color: var(--red); 
+            text-shadow: 2px 2px 0px #fff, 0 0 10px var(--red);
+            margin-bottom: 10px;
+        }
+
+        input {
+            width: 80%;
+            padding: 12px;
+            margin: 20px 0;
+            border-radius: 25px;
+            border: none;
+            outline: none;
+            font-size: 1rem;
+            text-align: center;
+        }
+
+        button {
+            background: linear-gradient(45deg, var(--red), #e74c3c);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: transform 0.2s, background 0.3s;
+            box-shadow: 0 4px 15px rgba(192, 57, 43, 0.4);
+        }
+
+        button:hover {
+            background: linear-gradient(45deg, #e74c3c, var(--red));
+            transform: scale(1.05);
+        }
+
+        #hint {
+            margin-top: 20px;
+            font-style: italic;
+            color: var(--gold);
+            min-height: 1.5em;
+        }
+
+        .error-shake {
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .success-msg { color: var(--green); font-weight: bold; }
+
+        .gold-btn {
+            background: linear-gradient(45deg, var(--gold), #f39c12);
+            color: #2c3e50;
+            box-shadow: 0 4px 15px rgba(241, 196, 15, 0.4);
+        }
+        .gold-btn:hover {
+            background: linear-gradient(45deg, #f39c12, var(--gold));
+        }
+    </style>
+</head>
+<body>
+
+    <div class="snow"></div>
+
+    <div class="card" id="loginBox">
+        <h1>🎄 Joyeux Noël 🎅</h1>
+        <p>Entrez le mot de passe secret pour continuer :</p>
+        
+        <input type="password" id="passwordInput" placeholder="Mot de passe...">
+        <br>
+        <button onclick="checkPassword()">Valider</button>
+
+        <p id="hint"></p>
+    </div>
+
+    <script>
+        let attempts = 0;
+        const correctPassword = "weekendmoto";
+        const hintElement = document.getElementById('hint');
+        const inputElement = document.getElementById('passwordInput');
+        const card = document.querySelector('.card');
+
+        function checkPassword() {
+            const val = inputElement.value.toLowerCase().trim();
+
+            if (val === correctPassword) {
+                document.getElementById('loginBox').innerHTML = `
+                    <h1 style="color: gold">✨ Bravo ! ✨</h1>
+                    <p class="success-msg">Accès autorisé. Préparez l'équipement !</p>
+                    <div style="font-size: 50px;">🏍️🎁🎄</div>
+                    <div id="countdown" style="font-size: 1.2rem; margin: 15px 0;">La surprise arrive dans <span id="timer" style="font-weight:bold; font-size:1.5rem">5</span>...</div>
+                    <br>
+                    <button id="surpriseBtn" class="gold-btn" style="display: none;" onclick="window.open('https://drive.google.com/file/d/1b_VjDxDDblWndhAWjwictezDcCk91MZo/view?usp=drive_link', '_blank')">🎁 Découvrir la surprise</button>
+                `;
+
+                let count = 5;
+                const timer = setInterval(() => {
+                    count--;
+                    document.getElementById('timer').innerText = count;
+                    if (count <= 0) {
+                        clearInterval(timer);
+                        document.getElementById('countdown').style.display = 'none';
+                        document.getElementById('surpriseBtn').style.display = 'inline-block';
+                    }
+                }, 1000);
+            } else {
+                attempts++;
+                inputElement.value = "";
+                card.classList.add('error-shake');
+                setTimeout(() => card.classList.remove('error-shake'), 500);
+
+                // Logique des indices
+                if (attempts >= 7) {
+                    hintElement.innerText = "Indice ultime : w _ _ _ _ _ d _ o _ o";
+                } else if (attempts >= 5) {
+                    hintElement.innerText = "Indice : Ça se passe sur deux roues pendant les jours de repos.";
+                } else if (attempts >= 3) {
+                    hintElement.innerText = "Indice : C'est composé de deux mots : un moment de repos et un véhicule.";
+                } else {
+                    hintElement.innerText = "Indice : Une de nos passions communes.";
+                }
+            }
+        }
+
+        // Permet de valider avec la touche Entrée
+        inputElement.addEventListener("keypress", function(event) {
+            if (event.key === "Enter") {
+                checkPassword();
+            }
+        });
+    </script>
+</body>
+</html>
